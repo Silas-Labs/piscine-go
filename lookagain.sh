@@ -1,1 +1,1 @@
-ls -A1Rr | sed "s/\.sh//"
+ls -Aa1Rr | sed "s/\.sh//"
