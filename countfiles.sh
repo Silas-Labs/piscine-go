@@ -1,1 +1,1 @@
-ls -AaRl1 | wc -l
+find . mindepth 1 | wc -l
