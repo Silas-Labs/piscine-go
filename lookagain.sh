@@ -1,1 +1,3 @@
-ls -Aa1Rr | sed "s/\.sh//"
+#ls -1 -A -R -a | sed "s/\.sh//" | sort -r
+
+find . -type f -name "*.sh" | sed 's|^./||' |sed 's/\.sh$//' | sort -r
