@@ -1,1 +1,1 @@
-ls -l | wc -l
+ls -ARl1 | wc -l
