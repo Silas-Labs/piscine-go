@@ -1,1 +1,1 @@
-ls -l | sed 'p;n'
+ls -l | sed 'n;p'
