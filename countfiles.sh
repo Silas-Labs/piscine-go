@@ -1,1 +1,1 @@
-find . -mindepth 1 | wc -l
+find .  | wc -l
