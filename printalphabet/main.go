@@ -1,6 +1,6 @@
 package main
 
-import "github.com/01-edu/z01.PrintRune"
+import "github.com/01-edu/z01.PrintRune#2"
 
 func main(){
 	PrintRune('a')
