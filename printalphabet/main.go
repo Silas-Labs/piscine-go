@@ -1,7 +1,8 @@
 package main
-import "fmt"
+
+import "github.com/01-edu/z01.PrintRune#2"
 
 func main(){
-	fmt.Print("abcdefghijklmnopqrstuvwxyz")
-	fmt.Print("\n")
+	PrintRune#2('abcdefghijklmnopqrstuvwxyz')
+	PrintRune#2('\n')
 }
