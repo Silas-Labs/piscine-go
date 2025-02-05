@@ -2,5 +2,6 @@ package main
 import "fmt"
 
 func main(){
-	fmt.Println("abcdefghijklmnopqrstuvwxyz")
+	fmt.Print("abcdefghijklmnopqrstuvwxyz")
+	fmt.Print("\n")
 }
