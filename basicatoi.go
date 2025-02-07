@@ -5,4 +5,6 @@ func BasicAtoi(s string) int {
 	for _, val := range s {
 		n = n*10 + int(val-'0')
 	}
+
+	return n
 }
