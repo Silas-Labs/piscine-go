@@ -2,7 +2,7 @@ package piscine
 
 func Swap(a *int, b *int) {
 	y := *a
-
-	*b = *a
-	*a = y
+	z := *b
+	*b = y
+	*a = z
 }
