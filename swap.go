@@ -5,5 +5,4 @@ func Swap(a *int, b *int) {
 
 	*b = *a
 	*a = y
-
 }
