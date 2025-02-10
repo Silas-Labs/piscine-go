@@ -6,7 +6,6 @@ func IterativeFactorial(nb int) int {
 	if nb < 0 {
 		factorial = 0
 	} else {
-
 		if nb >= 0 && nb <= 1 {
 			factorial *= 1
 		} else {
@@ -16,5 +15,4 @@ func IterativeFactorial(nb int) int {
 		}
 	}
 	return factorial
-
 }
