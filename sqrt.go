@@ -10,7 +10,8 @@ func Sqrt(nb int) int {
 			if square == nb {
 				result = x
 				break
-			} 
+
+			}
 		}
 	}
 	return result
