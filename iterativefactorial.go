@@ -14,5 +14,8 @@ func IterativeFactorial(nb int) int {
 			}
 		}
 	}
+	if factorial < 0 {
+		factorial = 0
+	}
 	return factorial
 }
