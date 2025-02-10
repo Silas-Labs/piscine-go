@@ -11,7 +11,6 @@ func FindNextPrime(nb int) int {
 				break
 			}
 		}
-
 	}
 	return result
 }
