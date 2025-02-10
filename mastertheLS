@@ -1,0 +1,3 @@
+#! /bin/bash
+
+ls -A -m -u -p | sed 's/ //g'
