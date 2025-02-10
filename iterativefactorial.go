@@ -5,7 +5,6 @@ func IterativeFactorial(nb int) int {
 
 	for x := 1; x <= nb; x++ {
 		factorial *= x
-		fmt.Println(x)
 	}
 	return factorial
 }
