@@ -8,7 +8,6 @@ func PrintNbrInOrder(n int) {
 	if n < 0 {
 		return
 	}
-
 	for n > 0 {
 		d := n % 10
 		digits[d]++
@@ -23,5 +22,4 @@ func PrintNbrInOrder(n int) {
 			digits[i]--
 		}
 	}
-
 }
