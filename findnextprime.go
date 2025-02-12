@@ -17,7 +17,7 @@ func FindNextPrime(nb int) int {
 							break
 						}
 					}
-					if is_nb_prime{
+					if is_nb_prime {
 						result = y
 						break
 					}
