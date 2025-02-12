@@ -5,7 +5,7 @@ func Index(s string, toFind string) int {
 	if len(toFind) > 0 {
 		first_char := toFind[0]
 		for x := 0; x <= len(s)-1; x++ {
-			if s[x] == first_char {
+			if string(s[x]) == first_char {
 				position = x
 				break
 			} else {
