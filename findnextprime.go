@@ -12,12 +12,12 @@ func FindNextPrime(nb int) int {
 				for y := nb + 1; ; y++ {
 					is_nb_prime = true
 					for z := 2; z*z <= y; z++ {
-						if y%m == 0 {
+						if y%z == 0 {
 							is_nb_prime = false
 							break
 						}
 					}
-					if prime {
+					if is_nb_prime{
 						result = y
 						break
 					}
