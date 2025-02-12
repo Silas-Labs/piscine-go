@@ -5,6 +5,8 @@ func IsUpper(s string) bool {
 	for _, value := range s {
 		if value >= 68 && value <= 95 {
 			is_caps = true
+		}else{
+			break
 		}
 	}
 	return is_caps
