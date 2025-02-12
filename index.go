@@ -3,15 +3,15 @@ package piscine
 func Index(s string, toFind string) int {
 	position := 0
 	if len(toFind) > 0 {
-		first_char := string(toFind[0])
-		for x := 0; x <= len(s)-1; x++ {
-			if string(s[x]) == first_char {
+
+		for x := 0; x < len(s); x++ {
+			if toFind[0] == s[x] && toFind[1] == s[x+1] {
 				position = x
-				break
-			} else {
+			}else{
 				position = -1
 			}
 		}
+
 	}
 	return position
 }
