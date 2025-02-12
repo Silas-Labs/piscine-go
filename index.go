@@ -9,10 +9,12 @@ func Index(s string, toFind string) int {
 					position = x
 					break
 				}
-			} else if toFind[0] == s[x] && toFind[1] == s[x+1] {
-				position = x
 			} else {
-				position = -1
+				if toFind[0] == s[x] && toFind[1] == s[x+1] {
+					position = x
+				} else {
+					position = -1
+				}
 			}
 		}
 	}
