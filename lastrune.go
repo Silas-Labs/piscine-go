@@ -1,7 +1,7 @@
 package piscine
 
 func LastRune(s string) rune {
-  runes:=[]rune(s)
+	runes := []rune(s)
 
-  return runes[len(s)-1]
+	return runes[len(s)-1]
 }
