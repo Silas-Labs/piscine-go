@@ -6,6 +6,7 @@ func Index(s string, toFind string) int {
 	for x := 0; x <= len(s)-1; x++ {
 		if s[x] == first_char {
 			position = x
+			break
 		} else {
 			position = -1
 		}
