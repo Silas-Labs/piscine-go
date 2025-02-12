@@ -5,9 +5,9 @@ func IsPrintable(s string) bool {
 	for _, value := range s {
 		if value >= 0 && value <= 31 {
 			is_printable = false
-			break;
+			break
 		} else {
-			is_printable = true	
+			is_printable = true
 		}
 	}
 	return is_printable
