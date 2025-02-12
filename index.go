@@ -1,0 +1,14 @@
+package piscine
+
+func Index(s string, toFind string) int {
+	position := 0
+	first_char := toFind[0]
+	for x := 0; x <= len(s)-1; x++ {
+		if s[x] == first_char {
+			position = x
+		} else {
+			position = -1
+		}
+	}
+	return position
+}
