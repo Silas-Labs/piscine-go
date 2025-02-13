@@ -1,14 +1,4 @@
-// You can edit this code!
-// Click here and start typing.
-package main
-
-import "fmt"
-
-func main() {
-
-	fmt.Print(TrimAtoi("sdx-1+fa2W3s"))
-
-}
+package piscine
 
 func intToString(s string) string {
 	valid := ""
