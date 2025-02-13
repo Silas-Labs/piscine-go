@@ -34,7 +34,7 @@ func TrimAtoi(s string) int {
 		sign = -1
 		number = number[1:]
 	}
-	for index, _ := range number {
+	for index:= range number {
 		num = num*10 + int(number[index]-'0')
 	}
 
