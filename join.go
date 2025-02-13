@@ -2,8 +2,12 @@ package piscine
 
 func Join(strs []string, sep string) string {
 	finalString := ""
-	for _, val := range strs {
-		finalString += val + sep
+	for index, val := range strs {
+		if index == len(strs) {
+			finalString += val
+		} else {
+			finalString += val + sep
+		}
 	}
 	return finalString
 }
