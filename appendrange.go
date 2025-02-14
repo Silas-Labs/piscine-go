@@ -2,8 +2,10 @@ package piscine
 
 func AppendRange(min, max int) []int {
         ranges := []int{}
-
-        for x := min + 1; x < max; x++ {
+        if min >= max {
+            return
+        }
+        for x := min ; x < max; x++ {
             ranges = append(ranges, x)
         }
         return ranges
