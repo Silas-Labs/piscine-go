@@ -1,13 +1,16 @@
 package piscine
 
 func MakeRange(min, max int) []int {
-	sliceRange := make([]int, max-min)
+	var finalSlice []int
 	if min >= max {
 		sliceRange = []int(nil)
 		return sliceRange
+	} else {
+		sliceRange := make([]int, max-min)
+		for x := min; x <= max-1; x++ {
+			sliceRange[x-min] = x
+		}
+		finalSlice = sliceRange
 	}
-	for x := min; x <= max-1; x++ {
-		sliceRange[x-min] = x
-	}
-	return sliceRange
+	return finalSlice
 }
