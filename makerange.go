@@ -1,9 +1,9 @@
 package piscine
 
 func MakeRange(min, max int) []int {
-	sliceRange := make([]int,max-min-1)
+	sliceRange := make([]int, max-min-1)
 
-	for x:= 0 ; x<len(sliceRange); x++ {
+	for x := 0; x < len(sliceRange); x++ {
 		sliceRange[x] = min + x
 	}
 
