@@ -1,0 +1,18 @@
+package piscine
+
+func Sqrt(nb int) int {
+	var result int = 0
+	if nb < 1 {
+		return 0
+	} else {
+		for x := 1; x <= nb; x++ {
+			square := x * x
+			if square == nb {
+				result = x
+				break
+
+			}
+		}
+	}
+	return result
+}
