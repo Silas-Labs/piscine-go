@@ -5,6 +5,7 @@ import (
 
 	"github.com/01-edu/z01"
 )
+
 func main() {
 	arguments := os.Args[0]
 	lastSlash := -1
