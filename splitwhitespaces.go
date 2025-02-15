@@ -1,8 +1,4 @@
-package main
-
-import (
-	"fmt"
-)
+package piscine
 
 func SplitWhiteSpaces(s string) []string {
 	str := []string{}
