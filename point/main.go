@@ -17,31 +17,12 @@ func main() {
 	setPoint(&points)
 	x := points.x
 	y := points.y
-	z01.PrintRune('x')
-	z01.PrintRune(' ')
-	z01.PrintRune('=')
-	z01.PrintRune(' ')
-	changeNo(x)
-	z01.PrintRune(' ')
-	z01.PrintRune(',')
-	z01.PrintRune(' ')
-	z01.PrintRune('y')
-	z01.PrintRune(' ')
-	z01.PrintRune('=')
-	z01.PrintRune(' ')
-	changeNo(y)
-	z01.PrintRune(' ')
+	
+	output := "x = "+string(rune(x/10+'0'))+string(rune(x%10+'0')) + " y = "+string(rune(y/10+'0'))+string(rune(y%10+'0'))
+
+	for _, v := range output {
+		z01.PrintRune(v)
+	}
 	z01.PrintRune('\n')
 }
 
-func changeNo(x int) {
-	str := ""
-	for x > 0 {
-		str = string(rune(x%10+'0')) + str
-		x /= 10
-	}
-
-	for _, v := range str {
-		z01.PrintRune(v)
-	}
-}
