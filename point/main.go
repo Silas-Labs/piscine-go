@@ -1,6 +1,6 @@
 package main
 
-import "fmt"
+import "github.com/01-edu/z01"
 
 type ptr struct {
 	x int
@@ -16,6 +16,17 @@ func main() {
 	points := ptr{}
 
 	setPoint(&points)
-
-	fmt.Printf("x = %d, y = %d\n", points.x, points.y)
+	x := rune(points.x)
+	y := rune(points.y)
+	
+	z01.PrintRune('x')
+	z01.PrintRune(' ')
+	z01.PrintRune('=')
+	z01.PrintRune(x)
+	z01.PrintRune(',')
+	z01.PrintRune(' ')
+	z01.PrintRune('y')
+	z01.PrintRune(' ')
+	z01.PrintRune('=')
+	z01.PrintRune(y)
 }
