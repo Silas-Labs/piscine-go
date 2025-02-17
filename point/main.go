@@ -17,12 +17,9 @@ func main() {
 	setPoint(&points)
 	x := points.x
 	y := points.y
-	
-	output := "x = "+string(rune(x/10+'0'))+string(rune(x%10+'0')) + " y = "+string(rune(y/10+'0'))+string(rune(y%10+'0'))
-
+	output := "x = " + string(rune(x/10+'0')) + string(rune(x%10+'0')) + " y = " + string(rune(y/10+'0')) + string(rune(y%10+'0'))
 	for _, v := range output {
 		z01.PrintRune(v)
 	}
 	z01.PrintRune('\n')
 }
-
