@@ -1,17 +1,12 @@
 package main
 
-type ptr struct {
-	x int
-	y int
-}
+import "github.com/01-edu/z01"
 
-func setPoint(val *ptr) {
-	val.x = 42
-	val.y = 21
-	print("x = ", val.x, ", y = ", val.y, "\n")
-}
+var num string = "x = 42, y = 21"
 
 func main() {
-	points := &ptr{}
-	setPoint(points)
+	for _, v := range num {
+		z01.PrintRune(v)
+	}
+	z01.PrintRune('\n')
 }
