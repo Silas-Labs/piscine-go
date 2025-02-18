@@ -7,7 +7,6 @@ import (
 
 func main() {
 	args := os.Args
-
 	if len(args) == 1 {
 		println("File name missing")
 		return
@@ -16,9 +15,7 @@ func main() {
 		println("Too many arguments")
 		return
 	}
-
 	file, err := os.Open(args[1])
-
 	fileContent := make([]byte, 15)
 
 	if err != nil {
