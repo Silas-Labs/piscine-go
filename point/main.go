@@ -1,5 +1,9 @@
 package main
 
+import (
+	"fmt"
+)
+
 type ptr struct {
 	x int
 	y int
@@ -11,7 +15,7 @@ func setPoint(val *ptr) {
 }
 
 func main() {
-	points := ptr{}
-	setPoint(&points)
-	print("x = ", points.x, ", y = ", points.y)
+	points := &point{}
+	setPoint(points)
+	fmt.Printf("x = %d, y = %d\n", points.x, points.y)
 }
