@@ -8,7 +8,7 @@ type ptr struct {
 func setPoint(val *ptr) {
 	val.x = 42
 	val.y = 21
-	print("x = ",val.x,", y = ",val.y,"\n")
+	print("x = ", val.x, ", y = ", val.y, "\n")
 }
 
 func main() {
