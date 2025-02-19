@@ -16,7 +16,7 @@ func DescendComb() {
 					z01.PrintRune(y)
 					z01.PrintRune(z)
 
-					if !(w == '0' && x == '0' && y == '1' && z == '0') {
+					if !(w == '0' && x == '1' && y == '0' && z == '0') {
 						z01.PrintRune(',')
 						z01.PrintRune(' ')
 					}
