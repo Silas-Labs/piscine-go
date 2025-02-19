@@ -17,9 +17,9 @@ func main() {
 	for _, v := range files {
 		file, err := os.Open(v)
 		if err != nil {
-				fmt.Println(err.Error())
-				errCount+=1
-			
+			fmt.Println(err.Error())
+			errCount += 1
+
 		} else {
 			fmt.Printf("==> %v <==\n", v)
 			out, _ := file.Read(buff)
@@ -28,7 +28,7 @@ func main() {
 			}
 		}
 	}
-	if errCount >= 1{
+	if errCount >= 1 {
 		os.Exit(1)
 	}
 }
