@@ -13,7 +13,7 @@ func main() {
 	for _, v := range args[2] {
 		length = int(v - '0')
 	}
-	buff := make([]byte, 1000)
+
 	for _, v := range files {
 		file, err := os.Open(v)
 		if err != nil {
@@ -22,6 +22,9 @@ func main() {
 
 		} else {
 			fmt.Printf("==> %v <==\n", v)
+			stat, _ := file.Stat()
+			//fmt.Println("Filesize: ",stat.Size())
+			buff := make([]byte, stat.Size())
 			out, _ := file.Read(buff)
 			for x := out - length; x < out; x++ {
 				fmt.Print(string(buff[x]))
