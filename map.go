@@ -2,8 +2,8 @@ package piscine
 
 func Map(f func(int) bool, a []int) []bool {
 	val := make([]bool, len(a))
-	for _, v := range a {
-		val = append(val, f(v))
+	for index, v := range a {
+		val[index] = f(v)
 	}
-	return val[6:]
+	return val
 }
