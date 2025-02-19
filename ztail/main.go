@@ -6,6 +6,7 @@ import (
 )
 
 func main() {
+	errCount := 0
 	args := os.Args
 	files := args[3:]
 	length := 0
@@ -13,12 +14,12 @@ func main() {
 		length = int(v - '0')
 	}
 	buff := make([]byte, 100)
-	for index, v := range files {
+	for _, v := range files {
 		file, err := os.Open(v)
 		if err != nil {
-			if index == len(files)-1 {
-				os.Exit(1)
-			}
+				fmt.Println(err.Error())
+				errCount+=1
+			
 		} else {
 			fmt.Printf("==> %v <==\n", v)
 			out, _ := file.Read(buff)
@@ -26,5 +27,8 @@ func main() {
 				fmt.Print(string(buff[x]))
 			}
 		}
+	}
+	if errCount >= 1{
+		os.Exit(1)
 	}
 }
