@@ -13,7 +13,7 @@ func main() {
 	for _, v := range args[2] {
 		length = int(v - '0')
 	}
-	var buff []byte
+	buff := make([]byte,1000)
 	for _, v := range files {
 		file, err := os.Open(v)
 		if err != nil {
