@@ -14,6 +14,7 @@ func main() {
 		for _, v := range string(buff[:n]) {
 			z01.PrintRune(v)
 		}
+		z01.PrintRune('\n')
 	}
 
 	if len(args) >= 2 {
