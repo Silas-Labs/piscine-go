@@ -1,8 +1,9 @@
 package main
 
 import (
-	"fmt"
 	"os"
+
+	"github.com/01-edu/z01"
 )
 
 func main() {
@@ -11,7 +12,10 @@ func main() {
 	if len(args) == 1 {
 		for {
 			n, _ := os.Stdin.Read(buff)
-			fmt.Println(string(buff[:n-1]))
+			for _, v := range string(buff[:n]) {
+				z01.PrintRune(v)
+			}
+			z01.PrintRune('\n')
 		}
 	}
 
@@ -19,10 +23,16 @@ func main() {
 		for _, v := range args[1:] {
 			file, error := os.Open(v)
 			if error != nil {
-				fmt.Println(error.Error())
+				for _, v := range error.Error() {
+					z01.PrintRune(v)
+				}
+				z01.PrintRune('\n')
 			} else {
 				read, _ := file.Read(buff)
-				fmt.Println(string(buff[:read-1]))
+				for _, v := range string(buff[:read]) {
+					z01.PrintRune(v)
+				}
+				z01.PrintRune('\n')
 			}
 			file.Close()
 		}
