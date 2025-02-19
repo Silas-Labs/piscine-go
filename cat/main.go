@@ -22,7 +22,7 @@ func main() {
 		for _, v := range args[1:] {
 			file, error := os.Open(v)
 			if error != nil {
-				for _, v := range error.Error() {
+				for _, v := range "ERROR: "+error.Error() {
 					z01.PrintRune(v)
 					return
 				}
