@@ -27,6 +27,7 @@ func main() {
 				fmt.Print(string(buff[x]))
 			}
 		}
+		file.Close()
 	}
 	if errCount >= 1 {
 		os.Exit(1)
