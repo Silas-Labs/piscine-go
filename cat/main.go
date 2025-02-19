@@ -24,6 +24,7 @@ func main() {
 			if error != nil {
 				for _, v := range error.Error() {
 					z01.PrintRune(v)
+					return
 				}
 				z01.PrintRune('\n')
 			} else {
