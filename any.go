@@ -1,0 +1,8 @@
+package piscine
+
+func Any(f func(string) bool, a []string) bool {
+	var is_numeric bool
+	for _, v := range a {
+		is_numeric = f(v)
+	}
+}
