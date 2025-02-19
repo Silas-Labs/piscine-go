@@ -13,5 +13,5 @@ func Unmatch(a []int) int {
 			return count
 		}
 	}
-	return count
+	return -1
 }
