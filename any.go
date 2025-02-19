@@ -5,4 +5,5 @@ func Any(f func(string) bool, a []string) bool {
 	for _, v := range a {
 		is_numeric = f(v)
 	}
+	return is_numeric
 }
