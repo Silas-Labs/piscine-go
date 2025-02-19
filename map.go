@@ -5,5 +5,5 @@ func Map(f func(int) bool, a []int) []bool {
 	for _, v := range a {
 		val = append(val, f(v))
 	}
-	return val
+	return val[6:]
 }
