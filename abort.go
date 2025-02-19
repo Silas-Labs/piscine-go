@@ -6,8 +6,9 @@ func Abort(a, b, c, d, e int) int {
 		for y := 0; y < len(sorted)-1; y++ {
 			if sorted[y] > sorted[y+1] {
 				sorted[y], sorted[y+1] = sorted[y+1], sorted[y]
+				sorted = append(sorted)
 			}
 		}
 	}
-	return sorted[len(sorted)/2+1]
+	return sorted[2]
 }
