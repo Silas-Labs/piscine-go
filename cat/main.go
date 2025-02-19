@@ -10,11 +10,9 @@ func main() {
 	args := os.Args
 	buff := make([]byte, 100)
 	if len(args) == 1 {
-		for {
-			n, _ := os.Stdin.Read(buff)
-			for _, v := range string(buff[:n]) {
-				z01.PrintRune(v)
-			}
+		n, _ := os.Stdin.Read(buff)
+		for _, v := range string(buff[:n]) {
+			z01.PrintRune(v)
 		}
 	}
 
