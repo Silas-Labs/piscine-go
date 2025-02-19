@@ -25,6 +25,7 @@ func main() {
 				for _, v := range "ERROR: " + error.Error() {
 					z01.PrintRune(v)
 				}
+				z01.PrintRune('\n')
 				os.Exit(1)
 			} else {
 				read, _ := file.Read(buff)
