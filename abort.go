@@ -1,18 +1,13 @@
 package piscine
 
 func Abort(a, b, c, d, e int) int {
-	sorted := []int{}
-	if a <= b && a <= c && a <= d && a <= e {
-		sorted = append(sorted, a)
-	} else if b <= a && b <= c && b <= d && b <= e {
-		sorted = append(sorted, b)
-	} else if c <= a && c <= b && c <= d && c <= e {
-		sorted = append(sorted, c)
-	} else if d <= a && d <= b && d <= c && d <= e {
-		sorted = append(sorted, d)
-	} else if e <= a && e <= b && e <= c && e <= d {
-		sorted = append(sorted, e)
+	sorted := []int{a, b, c, d, e}
+	for x := 0; x < len(sorted); x++ {
+		for y := 0; y < len(sorted); y++ {
+			if sorted[x] > sorted[y] {
+				sorted[x], sorted[y] = sorted[y], sorted[x]
+			}
+		}
 	}
-
-	return sorted[(len(sorted)/2)+1]
+	return sorted[len(sorted)/2+1]
 }
