@@ -23,7 +23,6 @@ func main() {
 		} else {
 			fmt.Printf("==> %v <==\n", v)
 			stat, _ := file.Stat()
-			//fmt.Println("Filesize: ",stat.Size())
 			buff := make([]byte, stat.Size())
 			out, _ := file.Read(buff)
 			for x := out - length; x < out; x++ {
