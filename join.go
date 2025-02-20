@@ -3,10 +3,9 @@ package piscine
 func Join(strs []string, sep string) string {
 	finalString := ""
 	for index, val := range strs {
-		if index == len(strs) {
-			finalString += val
-		} else {
-			finalString += val + sep
+		finalString += val
+		if index < len(strs)-1 {
+			finalString += sep
 		}
 	}
 	return finalString
