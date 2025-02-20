@@ -1,0 +1,9 @@
+package piscine
+
+func StringToIntSlice(str string) []int {
+	sliced := []int{}
+	for _, v := range str {
+		sliced = append(sliced, int(v))
+	}
+	return sliced
+}
