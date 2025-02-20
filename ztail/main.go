@@ -14,7 +14,7 @@ func main() {
 		length = int(v - '0')
 	}
 	for _, v := range files {
-		file, err := os.Open("quest.txt")
+		file, err := os.Open(v)
 		if err != nil {
 			fmt.Println(err.Error())
 		} else {
