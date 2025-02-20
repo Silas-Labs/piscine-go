@@ -12,7 +12,7 @@ func LoafOfBread(str string) string {
 	wordCount := 0
 	result := []string{}
 	skip := false
-	for _, v := range str {
+	for _, char := range str {
 		if skip {
 			skip = false
 			continue
