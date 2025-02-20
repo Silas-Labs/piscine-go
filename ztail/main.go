@@ -19,14 +19,16 @@ func main() {
 		defer file.Close()
 		if err != nil {
 			fmt.Println(err.Error())
+			errCount++
 		} else {
 			fmt.Printf("==> %v <==\n", v)
 			buff := make([]byte, int64(length))
-			data, err := file.Read(buff)
+			_, err := file.Read(buff)
 			if err != nil {
 				fmt.Println(err.Error())
+				errCount++
 			} else {
-				fmt.Println(string(buff[data-length:]))
+				fmt.Println(string(buff))
 			}
 		}
 	}
