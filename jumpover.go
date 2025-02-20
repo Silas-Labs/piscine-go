@@ -14,5 +14,6 @@ func JumpOver(str string) string {
 			z01.PrintRune('\n')
 		}
 	}
+	stri += "\n"
 	return stri
 }
