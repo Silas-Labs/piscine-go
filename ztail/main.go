@@ -24,8 +24,8 @@ func main() {
 			fmt.Printf("==> %v <==\n", v)
 			stat, _ := file.Stat()
 			buff := make([]byte, stat.Size())
-			out, _ := file.Read(buff)
-			for x := out - length; x < out; x++ {
+			file.Read(buff)
+			for x := 0; x < length; x++ {
 				fmt.Print(string(buff[x]))
 			}
 		}
