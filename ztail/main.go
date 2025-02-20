@@ -15,11 +15,13 @@ func main() {
 	}
 	for _, v := range files {
 		file, err := os.Open(v)
+		file.Seek(int64(length), 0)
+		defer file.Close()
 		if err != nil {
 			fmt.Println(err.Error())
 		} else {
 			fmt.Printf("==> %v <==\n", v)
-			buff := make([]byte, 1024)
+			buff := make([]byte, int64(length))
 			data, err := file.Read(buff)
 			if err != nil {
 				fmt.Println(err.Error())
