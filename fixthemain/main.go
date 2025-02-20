@@ -2,8 +2,13 @@ package main
 
 import "github.com/01-edu/z01"
 
+const (
+	OPEN  = true
+	CLOSE = false
+)
+
 type Door struct {
-	state int
+	state bool
 }
 
 func PrintStr(s string) {
@@ -12,37 +17,37 @@ func PrintStr(s string) {
 	}
 }
 
-func CloseDoor(ptrDoor *Door) {
-	PrintStr("Door Closing...")
-	ptrDoor.state = CLOSE
-}
-
 func OpenDoor(ptrDoor *Door) {
 	PrintStr("Door Opening...\n")
+	ptrDoor.state = OPEN
+}
+
+func CloseDoor(ptrDoor *Door) {
+	PrintStr("Door Closing...\n")
 	ptrDoor.state = CLOSE
 }
 
 func IsDoorOpen(ptrDoor *Door) bool {
-	PrintStr("Is the door opened? \n")
-	return false
+	PrintStr("is the Door opened ?\n")
+	return ptrDoor.state
 }
 
 func IsDoorClose(ptrDoor *Door) bool {
-	PrintStr("Is the door closed? \n")
-	return false
+	PrintStr("is the Door closed ?\n")
 }
 
 func main() {
-	door := &Door{}
+	var door Door
+	//= &Door{}
 
-	OpenDoor(door)
-
-	IsDoorClose(door)
-	IsDoorOpen(door)
-	OpenDoor(door)
+	OpenDoor(&door)
+	if IsDoorClose(&door) {
+		OpenDoor(&door)
+	}
+	if IsDoorOpen(&door) {
+		CloseDoor(&door)
+	}
+	if door.state == OPEN {
+		CloseDoor(&door)
+	}
 }
-
-const (
-	OPEN  = 1
-	CLOSE = 0
-)
