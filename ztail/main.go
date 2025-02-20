@@ -23,7 +23,7 @@ func main() {
 	for _, v := range files {
 		file, err := os.Open(v)
 		if err != nil {
-			fmt.Printf("Error opening file %v: %v\n", v, err)
+			fmt.Println(err.Error())
 			errCount++
 			continue
 		}
@@ -31,7 +31,7 @@ func main() {
 		// Get the file size
 		fileInfo, err := file.Stat()
 		if err != nil {
-			fmt.Printf("Error getting file stats for %v: %v\n", v, err)
+			fmt.Println(err.Error())
 			errCount++
 			file.Close()
 			continue
@@ -54,7 +54,7 @@ func main() {
 		_, err = file.Read(buff)
 		file.Close()
 		if err != nil {
-			fmt.Printf("Error reading file %v: %v\n", v, err)
+			fmt.Println(err.Error())
 			errCount++
 		} else {
 			// Output the result
