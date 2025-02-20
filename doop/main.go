@@ -16,31 +16,30 @@ func main() {
 		num1, isNum := getNum(args[1])
 		op := args[2]
 		num2, isNum2 := getNum(args[3])
-
 		if !isNum || !isNum2 {
 			return
 		}
 
 		if op == "+" {
-			fmt.Println(num1 + num2)
+			os.Stdout.WriteString(num1 + num2)
 		} else if op == "-" {
-			fmt.Println(num1 - num2)
+			os.Stdout.WriteString(num1 - num2)
 		} else if op == "*" {
-			fmt.Println(num1 * num2)
+			os.Stdout.WriteString(num1 * num2)
 		} else if op == "%" {
 			if num2 == 0 {
-				fmt.Println("No modulo by 0")
+				os.Stdout.WriteString("No modulo by 0")
 			} else {
-				fmt.Println(num1 % num2)
+				os.Stdout.WriteString(num1 % num2)
 			}
 		} else if op == "/" {
 			if num2 == 0 {
-				fmt.Println("No modulo by 0")
+				os.Stdout.WriteString("No modulo by 0")
 			} else {
-				fmt.Println(num1 / num2)
+				os.Stdout.WriteString(string(num1 / num2))
 			}
 		} else {
-			fmt.Println()
+			os.Stdout.WriteString("")
 		}
 	}
 }
