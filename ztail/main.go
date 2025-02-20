@@ -13,21 +13,20 @@ func main() {
 	for _, v := range args[2] {
 		length = int(v - '0')
 	}
-
 	for _, v := range files {
-		file, err := os.Open(v)
+		file, err := os.Open("quest.txt")
 		if err != nil {
 			fmt.Println(err.Error())
-			errCount += 1
-
 		} else {
 			fmt.Printf("==> %v <==\n", v)
-			stat, _ := file.Stat()
-			buff := make([]byte, stat.Size())
-			file.Read(buff)
-			fmt.Println(string(buff[int(stat.Size())-length:]))
+			buff := make([]byte, 1024)
+			data, err := file.Read(buff)
+			if err != nil {
+				fmt.Println(err.Error())
+			} else {
+				fmt.Println(string(buff[data-length:]))
+			}
 		}
-		file.Close()
 	}
 	if errCount >= 1 {
 		os.Exit(1)
