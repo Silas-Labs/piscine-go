@@ -62,5 +62,9 @@ func main() {
 			fmt.Printf("%s", string(buff))
 		}
 	}
-	os.Exit(1)
+	if errCount > 0 {
+		// Ensure this print is not indented (just print directly)
+		fmt.Print()
+		os.Exit(1)
+	}
 }
