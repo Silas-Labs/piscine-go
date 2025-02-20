@@ -7,7 +7,7 @@ func JumpOver(str string) string {
 	stri := ""
 	for index <= len(str) {
 		if string(str[index]) != "" {
-			stri = string(str[index])
+			stri += string(str[index])
 			z01.PrintRune('\n')
 			index += 3
 		} else {
