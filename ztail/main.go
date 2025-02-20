@@ -64,7 +64,6 @@ func main() {
 	}
 	if errCount > 0 {
 		// Ensure this print is not indented
-		fmt.Println("exit status 1")
 		os.Exit(1)
 	}
 	// Exit with status 0 if no errors occurred
