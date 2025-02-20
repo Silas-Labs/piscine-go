@@ -36,8 +36,9 @@ func main() {
 	door := &Door{}
 
 	OpenDoor(door)
-	IsDoorClose(door) 
-	IsDoorOpen(door) 
+
+	IsDoorClose(door)
+	IsDoorOpen(door)
 	OpenDoor(door)
 }
 
