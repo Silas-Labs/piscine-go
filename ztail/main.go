@@ -59,12 +59,11 @@ func main() {
 		} else {
 			// Output the result
 			fmt.Printf("==> %v <==\n", v)
-			fmt.Printf("%s", string(buff))
+			fmt.Printf("%s\n", string(buff))
 		}
 	}
 	if errCount > 0 {
 		// Ensure this print is not indented
-		fmt.Print()
 		os.Exit(1)
 	}
 	// Exit with status 0 if no errors occurred
