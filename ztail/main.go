@@ -62,8 +62,6 @@ func main() {
 			fmt.Printf("%s", string(buff))
 		}
 	}
-
-	if errCount > 0 {
-		os.Exit(1)
-	}
+	os.Exit(1)
+	
 }
