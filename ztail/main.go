@@ -59,7 +59,7 @@ func main() {
 		} else {
 			// Output the result
 			fmt.Printf("==> %v <==\n", v)
-			fmt.Printf("%s\n", string(buff))
+			fmt.Printf("%s ", string(buff))
 		}
 	}
 	if errCount > 0 {
