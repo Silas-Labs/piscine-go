@@ -25,9 +25,7 @@ func main() {
 			stat, _ := file.Stat()
 			buff := make([]byte, stat.Size())
 			file.Read(buff)
-			for x := 0; x < length; x++ {
-				fmt.Print(string(buff[x]))
-			}
+			fmt.Println(string(buff[int(stat.Size())-length:]))
 		}
 		file.Close()
 	}
