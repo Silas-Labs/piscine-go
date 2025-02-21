@@ -1,57 +1,78 @@
 package main
 
-import (
-	"os"
+import "os"
+
+const (
+	maxInt64 = 9223372036854775807
+	minInt64 = -9223372036854775808
 )
 
 func main() {
-	args := os.Args
-
-	if len(args) == 1 {
-		return
-	}
-
-	if len(args) >= 2 {
-		num1, isNum := getNum(args[1])
-		op := args[2]
-		num2, isNum2 := getNum(args[3])
-		if !isNum || !isNum2 {
+	result := 0
+	err := ""
+	value1 := 0
+	value2 := 0
+	args := os.Args[1:]
+	op := args[1]
+	value1 = Atoi(args[0])
+	value2 = Atoi(args[2])
+	if op == "+" {
+		if value1 > maxInt64-value2 || value1 < minInt64-value2 {
 			return
-		}
-
-		if op == "+" {
-			os.Stdout.WriteString(num1 + num2)
-		} else if op == "-" {
-			os.Stdout.WriteString(num1 - num2)
-		} else if op == "*" {
-			os.Stdout.WriteString(num1 * num2)
-		} else if op == "%" {
-			if num2 == 0 {
-				os.Stdout.WriteString("No modulo by 0")
-			} else {
-				os.Stdout.WriteString(num1 % num2)
-			}
-		} else if op == "/" {
-			if num2 == 0 {
-				os.Stdout.WriteString("No modulo by 0")
-			} else {
-				os.Stdout.WriteString(string(num1 / num2))
-			}
 		} else {
-			os.Stdout.WriteString("")
+			result = value1 + value2
 		}
+	} else if op == "-" {
+		if value1 > maxInt64+value2 || value1 < minInt64+value2 {
+			return
+		} else {
+			result = value1 - value2
+		}
+	} else if op == "*" {
+		if value2 > maxInt64/value1 || value2 < minInt64/value1 {
+			return
+		} else {
+			result = value1 * value2
+		}
+	} else if op == "/" {
+		if value2 == 0 {
+			err = "No modulo by 0"
+		} else {
+			result = value1 / value2
+		}
+	} else if op == "%" {
+		if value2 == 0 {
+			err = "No modulo by 0"
+		} else {
+			result = value1 % value2
+		}
+	}
+	if len(err) > 0 {
+		println(err)
+	}
+	if result <= maxInt64 && result >= minInt64 {
+		println(result)
+	} else {
+		return
 	}
 }
 
-func getNum(s string) (int, bool) {
-	num := 0
-	for _, v := range s {
-		if v >= 48 && v <= 57 {
-			num = int(v - '0')
-			return num, true
-		} else {
-			return -1, false
-		}
+func Atoi(num string) int {
+	var val int
+	var isNegative bool
+	// Handle negative numbers
+	if num[0] == '-' {
+		isNegative = true
+		num = num[1:]
 	}
-	return num, false
+	for index := range num {
+		if int(num[index]) < 48 || int(num[index]) > 57 {
+			break
+		}
+		val = val*10 + int(num[index]-'0')
+	}
+	if isNegative {
+		val = -val
+	}
+	return val
 }
