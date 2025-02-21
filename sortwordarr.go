@@ -1,10 +1,10 @@
 package piscine
 
 func SortWordArr(a []string) {
-  for i,v := range a {
-    for j,w := range a{
-      if v < w {
-        a[i],a[j] = a[j],a[i]
+  for i,_ := range a {
+    for x:=0; x<len(a)-1-i;x++{
+      if a[x] > a[x+1]{
+        a[x],a[x+1] = a[x+1],a[x]
       }
     }
   }
