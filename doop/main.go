@@ -3,112 +3,133 @@ package main
 import "os"
 
 const (
-	maxInt64 = 9223372036854775807
-	minInt64 = -9223372036854775808
+	MaxInt = 1<<63 - 1
+	MinInt = -1 << 63
 )
 
 func main() {
-	args := os.Args[1:]
-	result, err := getMath(args)
-	if len(err) > 0 {
-		er := []byte(err)
-		os.Stdout.Write(er)
+	Doop()
+}
+
+func Doop() {
+	arguments := os.Args[1:]
+	if !Arguments(arguments) {
 		return
 	}
-	num, negative := Itoa(result)
-	newString := ""
-	if negative {
-		newString = "-" + newString
+	results := Calculation(arguments)
+	if results == MinInt {
+		return
 	}
-	resu := newString + num
-	os.Stdout.WriteString(resu)
+	os.Stdout.Write(ToByte(Itoa(results) + "\n"))
 }
 
-func Atoi(num string) (int, bool) {
-	var val int
-	var isNegative bool
-	// Handle negative numbers
-	if num[0] == '-' {
-		isNegative = true
-		num = num[1:]
+func validOp(str string) bool {
+	return str == "+" || str == "-" || str == "*" || str == "/" || str == "%"
+}
+
+func ToByte(str string) []byte {
+	changeToByte := []byte(str)
+	return changeToByte
+}
+
+func Itoa(results int) string {
+	res := []rune{}
+	if results == 0 {
+		return "0"
 	}
-	for index := range num {
-		if int(num[index]) < 48 || int(num[index]) > 57 {
-			return 0, false
-		}
-		val = val*10 + int(num[index]-'0')
+	isNegative := false
+	if results < 0 {
+		isNegative = true
 	}
 	if isNegative {
-		val = -val
+		results *= -1
 	}
-	return val, true
+	for results > 0 {
+		remainder := rune((results % 10) + '0')
+		res = append(res, remainder)
+		results /= 10
+	}
+	if isNegative {
+		res = append(res, '-')
+	}
+	var resString string
+	for i := len(res) - 1; i >= 0; i-- {
+		resString += string(res[i])
+	}
+	return resString
 }
 
-func getMath(args []string) (int, string) {
-	if len(args) == 0 {
-		return -1, ""
+func Arguments(arguments []string) bool {
+	if len(arguments) != 3 {
+		return false
 	}
-	result := 0
-	err := ""
-	op := args[1]
-	value1, err1 := Atoi(args[0])
-	value2, err2 := Atoi(args[2])
-	if !err1 || !err2 {
-		return -1, ""
-	}
-	if op == "+" {
-		if value1+value2 < maxInt64 || value1+value2 > minInt64 {
-			return -1, ""
-		} else {
-			result = value1 + value2
-		}
-	} else if op == "-" {
-		if value1 < maxInt64+value2 || value1 < minInt64+value2 {
-			return -1, ""
-		} else {
-			result = value1 - value2
-		}
-	} else if op == "*" {
-		if value2 > maxInt64/value1 || value2 < minInt64/value1 {
-			return -1, ""
-		} else {
-			result = value1 * value2
-		}
-	} else if op == "/" {
-		if value2 == 0 {
-			err = "No division by 0"
-		} else if value2 > maxInt64/value1 && value2 < minInt64/value1 {
-			return -1, ""
-		} else {
-			result = value1 / value2
-		}
-	} else if op == "%" {
-		if value2 == 0 {
-			err = "No modulo by 0"
-		} else {
-			result = value1 % value2
-		}
-	}
-	return result, err
+	_, isValid1 := validCheck(arguments[0])
+	validOps := validOp(arguments[1])
+	_, isValid2 := validCheck(arguments[2])
+	return isValid1 && validOps && isValid2
 }
 
-func Itoa(a int) (string, bool) {
-	isNegative := false
-	if a < 0 {
-		isNegative = true
+func validCheck(s string) (int, bool) {
+	aRune := []rune(s)
+	num := 0
+	isNegative := aRune[0] == '-'
+	if isNegative {
+		aRune = aRune[1:]
 	}
-	if a == 0 {
-		return "0", true
+	for _, r := range aRune {
+		if r < '0' || r > '9' {
+			return MinInt, false
+		}
+		num = num*10 + int(r) - '0'
+		if num > MaxInt {
+			return MinInt, false
+		}
 	}
-	res := []rune{}
-	for a > 0 {
-		rem := rune((a % 10) + '0')
-		res = append(res, rem)
-		a /= 10
+	if num < 0 {
+		return MinInt, false
 	}
-	resString := ""
-	for _, v := range res {
-		resString = string(v) + resString
+	if isNegative {
+		num *= -1
 	}
-	return resString, isNegative
+	return num, true
+}
+
+func Calculation(arguments []string) int {
+	ops := arguments[1]
+	value1, valid1 := validCheck(arguments[0])
+	value2, valid2 := validCheck(arguments[2])
+	if !valid1 || !valid2 {
+		return MinInt
+	}
+	switch ops {
+	case "+":
+		if value1 > 0 && value2 > MaxInt-value1 || value1 < 0 && value2 < MinInt-value1 {
+			return MinInt
+		}
+		return value1 + value2
+	case "-":
+		if value1 > 0 && value2 < MinInt+value1 || value1 < 0 && value2 > MaxInt+value1 {
+			return MinInt
+		}
+		return value1 - value2
+	case "*":
+		if value1 > 0 && value2 > MaxInt/value1 || value2 > 0 && value1 > MaxInt/value2 || value1 < 0 && value2 < MinInt/value1 || value2 < 0 && value1 < MinInt/value2 {
+			return MinInt
+		}
+		return value1 * value2
+	case "%":
+		if value2 == 0 {
+			os.Stdout.Write(ToByte("No modulo by 0\n"))
+			return MinInt
+		}
+		return value1 % value2
+	case "/":
+		if value2 == 0 {
+			os.Stdout.Write(ToByte("No division by 0\n"))
+			return MinInt
+		}
+		return value1 / value2
+	default:
+		return MinInt
+	}
 }
