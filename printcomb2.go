@@ -4,7 +4,7 @@ import "github.com/01-edu/z01"
 
 func PrintComb2() {
 	for v := '0'; v <= '9'; v++ {
-		for w := '0'; w <= '8'; w++ {
+		for w := '1'; w <= '8'; w++ {
 			for x := '0'; x <= '9'; x++ {
 				for y := '0'; y <= '9'; y++ {
 					if v == '9' && w == '8' && x == '9' && y == '9' {
