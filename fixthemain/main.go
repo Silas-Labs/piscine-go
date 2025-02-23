@@ -34,6 +34,7 @@ func IsDoorOpen(ptrDoor *Door) bool {
 
 func IsDoorClose(ptrDoor *Door) bool {
 	PrintStr("is the Door closed ?\n")
+	return ptrDoor.state
 }
 
 func main() {
@@ -47,7 +48,7 @@ func main() {
 	if IsDoorOpen(&door) {
 		CloseDoor(&door)
 	}
-	if door.state == OPEN {
+	if door.state {
 		CloseDoor(&door)
 	}
 }
