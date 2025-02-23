@@ -6,6 +6,3 @@ func ForEach(f func(int), a []int) {
 	}
 }
 
-func PrintNbr(a int) int {
-	return a
-}
