@@ -13,6 +13,12 @@ func PrintComb() {
         z01.PrintRune(',')
         z01.PrintRune(' ')
           }
+        if x == '7' && y =='8' && z == '9'{
+          z01.PrintRune(x)
+        z01.PrintRune(y)
+        z01.PrintRune(z)
+        z01.PrintRune('\n')
+        }
       }
     }
   }
