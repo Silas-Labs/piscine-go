@@ -8,6 +8,7 @@ func ListAt(l *NodeL, pos int) *NodeL {
 				return l
 			} else {
 				count++
+				l.Next = l
 			}
 		}
 	}
