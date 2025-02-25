@@ -6,6 +6,6 @@ func ListPushFront(l *List, data interface{}) {
 		l.Head = n
 		return
 	}
-	newNode := &NodeL{Data:data, Next: l.Head}
+	newNode := &NodeL{Data: data, Next: l.Head}
 	l.Head = newNode
 }
