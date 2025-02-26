@@ -1,6 +1,5 @@
 package piscine
 
-
 func ListRemoveIf(l *List, data_ref interface{}) {
 	if l == nil {
 		return
