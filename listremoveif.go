@@ -5,6 +5,11 @@ type List struct {
 	Tail *NodeL
 }
 
+type NodeL struct {
+	Data interface{}
+	Next *NodeL
+}
+
 func ListRemoveIf(l *List, data_ref interface{}) {
 	if l == nil {
 		return
