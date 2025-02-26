@@ -1,14 +1,5 @@
 package piscine
 
-type List struct {
-	Head *NodeL
-	Tail *NodeL
-}
-
-type NodeL struct {
-	Data interface{}
-	Next *NodeL
-}
 
 func ListRemoveIf(l *List, data_ref interface{}) {
 	if l == nil {
