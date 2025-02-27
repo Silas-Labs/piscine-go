@@ -109,7 +109,7 @@ func QuadB(x, y int) string {
 				} else {
 					quadB += "*"
 				}
-			} 
+			}
 		} else {
 			for col := 1; col <= x; col++ {
 				if col == 1 {
