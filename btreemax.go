@@ -1,7 +1,7 @@
 package piscine
 
 func BTreeMax(root *TreeNode) *TreeNode {
-	var max = root
+	max := root
 	if root == nil {
 		return nil
 	}
