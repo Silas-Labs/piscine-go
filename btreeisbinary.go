@@ -4,7 +4,7 @@ func BTreeIsBinary(root *TreeNode) bool {
 	if root == nil {
 		return true
 	}
-	if root.Left.Data > root.Right.Data {
+	if root.Left != nil && root.Left.Data > root.Right.Data || root.Right != nil && root.Right.Data < root.Data {
 		return false
 	}
 	if !BTreeIsBinary(root.Left) || !BTreeIsBinary(root.Right) {
