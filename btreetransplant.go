@@ -7,20 +7,14 @@ func BTreeTransplant(root, node, rplc *TreeNode) *TreeNode {
 	if node == nil || rplc == nil {
 		return nil
 	}
-	parent := root
-	for parent != nil && parent.Left != node && parent.Right != node {
-		if parent.Data > node.Data {
-			parent = parent.Left
+	if root == node {
+		root = rplc
+		return root
+	} else {
+		if root.Data > node.Data {
+			root.Left = BTreeTransplant(root.Left, node, rplc)
 		} else {
-			parent = parent.Right
-		}
-	}
-
-	if parent != nil {
-		if parent.Left == node {
-			parent.Left = rplc
-		} else {
-			parent.Right = rplc
+			root.Right = BTreeTransplant(root.Right, node, rplc)
 		}
 	}
 	return root
