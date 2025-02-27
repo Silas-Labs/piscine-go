@@ -5,7 +5,7 @@ func BTreeTransplant(root, node, rplc *TreeNode) *TreeNode {
 		return nil
 	}
 	if node == nil || rplc == nil {
-		return nil
+		return root
 	}
 	if root.Data == node.Data {
 		root = rplc
