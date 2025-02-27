@@ -1,21 +1,20 @@
 package piscine
 
 func BTreeTransplant(root, node, rplc *TreeNode) *TreeNode {
-	if root == nil {
-		return nil
-	}
-	if node == nil || rplc == nil {
-		return nil
-	}
-	if root == node {
-		root = rplc
+	if node == nil {
 		return root
+	}
+	if node.Parent == nil {
+		root = rplc
 	} else {
-		if root.Data > node.Data {
-			root.Left = BTreeTransplant(root.Left, node, rplc)
+		if node == node.Parent.Left {
+			node.Parent.Left = rplc
 		} else {
-			root.Right = BTreeTransplant(root.Right, node, rplc)
+			node.Parent.Right = rplc
 		}
+	}
+	if rplc != nil {
+		rplc.Parent = node.Parent
 	}
 	return root
 }
