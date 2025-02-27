@@ -11,7 +11,7 @@ func BTreeInsertData(root *TreeNode, data string) *TreeNode {
 	}
 	if data > root.Data {
 		root.Right = BTreeInsertData(root.Right, data)
-		root.Right.Parent = root 
+		root.Right.Parent = root
 	} else {
 		root.Left = BTreeInsertData(root.Left, data)
 		root.Left.Parent = root
